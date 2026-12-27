@@ -20,13 +20,13 @@ bool	init_mlx(t_mlx *m)
 	m->win = mlx_new_window(m->mlx, WIDTH, HEIGHT, "fract'ol");
 	if (!m->win)
 	{
-		free(m->win);
+		finalized_with_success(m);
 		return (print_error("Failed to create a window."));
 	}
 	m->img = mlx_new_image(m->mlx, WIDTH, HEIGHT);
 	if (!m->img)
 	{
-		free(m->img);
+		finalized_with_success(m);
 		return (print_error("Failed to create an image."));
 	}
 	m->addr = mlx_get_data_addr(m->img, &m->bits_per_pixel, &m->line_length,

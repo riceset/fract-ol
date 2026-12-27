@@ -16,8 +16,11 @@ int	draw_and_put_image(t_mlx *m)
 {
 	if (!m->win)
 		return (1);
-	mlx_clear_window(m->mlx, m->win);
 	draw_fractal(m);
+#ifdef __APPLE__
+	return (mlx_put_image_to_window(m->mlx, m->win, m->img, 0, 0));
+#else
 	mlx_put_image_to_window(m->mlx, m->win, m->img, 0, 0);
 	return (0);
+#endif
 }
