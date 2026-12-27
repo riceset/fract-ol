@@ -2,18 +2,15 @@
 
 <p align="center"><b><i>An interactive fractal explorer written in C with MiniLibX.</i></b></p>
 
-## Mandelbrot and Julia
+## Fresh renders
 
-### Mandelbrot set
-![Fractal rendered by the project](https://github.com/riceset/fract-ol/assets/48802655/eff9b775-4cd5-4a28-ade8-6802709f37f5)
-![Fractal rendered by the project](https://github.com/riceset/fract-ol/assets/48802655/9a7e3464-1cc7-4bfb-82c5-6ec2e6d1cc30)
+<p align="center">
+  <img src="docs/assets/macos-mandelbrot.png" width="48%" alt="Mandelbrot set in the original rainbow palette">
+  <img src="docs/assets/macos-julia.png" width="48%" alt="Julia set with constant −0.8 + 0.156i">
+</p>
+<p align="center"><img src="docs/assets/macos-julia-spiral.png" width="55%" alt="Julia set with constant −0.7 + 0.27015i"></p>
 
-
-### Julia set
-![Fractal rendered by the project](https://github.com/riceset/fract-ol/assets/48802655/5dae7320-ef11-49de-9869-91f9763ee7da)
-![Fractal rendered by the project](https://github.com/riceset/fract-ol/assets/48802655/86275fc7-04a5-4022-bfbb-6aa732ec0da4)
-
-
+*Actual frames captured from this project's renderer running on Apple Silicon on 27 December 2026. The native framebuffer export is in the [macOS support PR](https://github.com/riceset/fract-ol/pull/1).*
 
 ## Getting started
 
@@ -33,6 +30,6 @@ Choose the fractal on the command line:
 ./fractol julia 0.285 -0.01
 ```
 
-The two optional Julia parameters define its complex constant. The implementation uses iterative complex-number calculations to determine pixel colors and includes key-based zoom.
+The two Julia parameters define its complex constant. The implementation uses iterative complex-number calculations to determine pixel colors and includes key-based zoom.
 
 Built as part of the 42 graphics curriculum.
