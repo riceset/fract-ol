@@ -2,27 +2,15 @@
 
 <p align="center"><b><i>An interactive fractal explorer written in C with MiniLibX.</i></b></p>
 
-## Live render output
+## Fresh renders
 
 <p align="center">
-  <img src="docs/assets/macos-mandelbrot.png" width="48%" alt="Mandelbrot set with the original rainbow palette">
-  <img src="docs/assets/macos-julia.png" width="48%" alt="Julia set for 0.285 - 0.01i">
+  <img src="docs/assets/macos-mandelbrot.png" width="48%" alt="Mandelbrot set in the original rainbow palette">
+  <img src="docs/assets/macos-julia.png" width="48%" alt="Julia set with constant −0.8 + 0.156i">
 </p>
+<p align="center"><img src="docs/assets/macos-julia-spiral.png" width="55%" alt="Julia set with constant −0.7 + 0.27015i"></p>
 
-These PNG frames come directly from the original fractal renderer running natively on Apple Silicon macOS.
-
-## Historical Mandelbrot and Julia captures
-
-### Mandelbrot set
-![Fractal rendered by the project](https://github.com/riceset/fract-ol/assets/48802655/eff9b775-4cd5-4a28-ade8-6802709f37f5)
-![Fractal rendered by the project](https://github.com/riceset/fract-ol/assets/48802655/9a7e3464-1cc7-4bfb-82c5-6ec2e6d1cc30)
-
-
-### Julia set
-![Fractal rendered by the project](https://github.com/riceset/fract-ol/assets/48802655/5dae7320-ef11-49de-9869-91f9763ee7da)
-![Fractal rendered by the project](https://github.com/riceset/fract-ol/assets/48802655/86275fc7-04a5-4022-bfbb-6aa732ec0da4)
-
-
+*Actual frames captured from this project's renderer running on Apple Silicon on 27 December 2026. The included native framebuffer export uses the same image as the interactive renderer.*
 
 ## Getting started
 
@@ -56,7 +44,8 @@ Julia requires two parameters defining its complex constant. The implementation 
 
 ```sh
 MLX_SCREENSHOT=mandelbrot.png ./fractol mandelbrot
-MLX_SCREENSHOT=julia.png ./fractol julia 0.285 -0.01
+MLX_SCREENSHOT=julia.png ./fractol julia -0.8 0.156
+MLX_SCREENSHOT=julia-spiral.png ./fractol julia -0.7 0.27015
 sh tests/macos-smoke.sh
 ```
 
