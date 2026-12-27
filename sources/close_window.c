@@ -15,14 +15,12 @@
 int	close_window_esc(int keycode, t_mlx *m)
 {
 	(void)keycode;
-	mlx_destroy_window(m->mlx, m->win);
-	m->win = NULL;
+	mlx_loop_end(m->mlx);
 	return (0);
 }
 
 int	close_window_x(t_mlx *m)
 {
-	mlx_destroy_window(m->mlx, m->win);
-	m->win = NULL;
+	mlx_loop_end(m->mlx);
 	return (0);
 }

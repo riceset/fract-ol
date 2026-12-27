@@ -16,9 +16,25 @@
 # include "../libraries/ft_printf/includes/ft_printf.h"
 # include "../libraries/libft/includes/colors.h"
 # include "../libraries/libft/includes/libft.h"
-# include "../libraries/mlx-linux/mlx.h"
-# include <X11/X.h>
-# include <X11/keysym.h>
+# ifdef __APPLE__
+#  include "../libraries/mlx-macos/mlx.h"
+#  define XK_Escape 53
+#  define XK_Up 126
+#  define XK_Down 125
+#  define XK_Left 123
+#  define XK_Right 124
+#  define XK_h 4
+#  define XK_j 38
+#  define XK_k 40
+#  define XK_l 37
+#  define XK_c 8
+#  define XK_z 6
+#  define XK_x 7
+# else
+#  include "../libraries/mlx-linux/mlx.h"
+#  include <X11/X.h>
+#  include <X11/keysym.h>
+# endif
 # include <math.h>
 # include <stdbool.h>
 # include <stdio.h>

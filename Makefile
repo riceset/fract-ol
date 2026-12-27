@@ -14,18 +14,19 @@ NAME		=	fractol
 
 LIBFT_PATH	=	./libraries/libft
 FT_PRINTF_PATH	=	./libraries/ft_printf
-MLX_PATH	=	./libraries/mlx-linux
+UNAME_S := $(shell uname -s)
+ifeq ($(UNAME_S),Darwin)
+MLX_PATH = ./libraries/mlx-macos
+MLX_LIBS = -framework AppKit -framework CoreGraphics -framework ImageIO
+else
+MLX_PATH = ./libraries/mlx-linux
+MLX_LIBS = -lX11 -lXext -lm
+endif
 
-INCLUDES	=	-I includes -I $(LIBFT_PATH)/includes -I $(FT_PRINTF_PATH) -I $(MLX_PATH)
-
-# CFLAGS		=	$(INCLUDES)
-CFLAGS		=	-Wall -Werror -Wextra $(INCLUDES)
-
-LIBS_PATH	=	-L$(LIBFT_PATH) -L$(MLX_PATH) -L$(FT_PRINTF_PATH)
-
-LIBS		=	-lft -lftprintf -lmlx -lmlx_Linux -lX11 -lXext -Imlx -lXext
-
-MLX		=	libmlx.a libmlx_Linux.a libftprintf.a
+INCLUDES = -I includes -I $(LIBFT_PATH)/includes -I $(FT_PRINTF_PATH)/includes -I $(MLX_PATH)
+CFLAGS = -Wall -Werror -Wextra -O2 -MMD -MP $(INCLUDES)
+LIBS_PATH = -L$(LIBFT_PATH) -L$(MLX_PATH) -L$(FT_PRINTF_PATH)
+LIBS = -lft -lftprintf -lmlx $(MLX_LIBS)
 
 FILES 		=	main.c \
 				atof.c \
@@ -60,24 +61,33 @@ CP		=	@cp -r
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
-	$(MAKE) -C $(LIBFT_PATH) --no-print-directory
-	$(MAKE) -C $(FT_PRINTF_PATH) --no-print-directory
-	$(MAKE) -C $(MLX_PATH) --no-print-directory
+$(NAME): $(OBJS) $(LIBFT_PATH)/libft.a $(FT_PRINTF_PATH)/libftprintf.a $(MLX_PATH)/libmlx.a
 	$(CC) $(OBJS) -o $(NAME) $(LIBS_PATH) $(LIBS)
 
+$(LIBFT_PATH)/libft.a: $(wildcard $(LIBFT_PATH)/sources/*.c $(LIBFT_PATH)/includes/*.h) $(LIBFT_PATH)/Makefile
+	$(MAKE) -C $(LIBFT_PATH) --no-print-directory
+
+$(FT_PRINTF_PATH)/libftprintf.a: $(wildcard $(FT_PRINTF_PATH)/sources/*.c $(FT_PRINTF_PATH)/includes/*.h) $(FT_PRINTF_PATH)/Makefile
+	$(MAKE) -C $(FT_PRINTF_PATH) --no-print-directory
+
+$(MLX_PATH)/libmlx.a: $(wildcard $(MLX_PATH)/*.c $(MLX_PATH)/*.m $(MLX_PATH)/*.h) $(MLX_PATH)/Makefile
+	$(MAKE) -C $(MLX_PATH) --no-print-directory
+
 clean:
-	$(RM) $(OBJS) $(MLX)
+	$(RM) $(OBJS) $(OBJS:.o=.d)
 	$(MAKE) clean -C $(LIBFT_PATH) --no-print-directory
 	$(MAKE) clean -C $(FT_PRINTF_PATH) --no-print-directory
 	$(MAKE) clean -C $(MLX_PATH) --no-print-directory
 
 fclean:
-	$(RM) $(OBJS) $(NAME) $(MLX)
+	$(RM) $(OBJS) $(NAME) $(OBJS:.o=.d)
 	$(MAKE) fclean -C $(LIBFT_PATH) --no-print-directory
 	$(MAKE) fclean -C $(FT_PRINTF_PATH) --no-print-directory
 	$(MAKE) fclean -C $(MLX_PATH) --no-print-directory
 
-re: fclean all
+re: fclean
+	$(MAKE) all
+
+-include $(OBJS:.o=.d)
 
 .PHONY: all clean fclean re
